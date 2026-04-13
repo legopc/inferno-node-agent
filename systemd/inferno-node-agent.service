@@ -1,0 +1,19 @@
+[Unit]
+Description=Inferno Node Management Agent
+After=network.target iot-updater.service
+Wants=iot-updater.service
+
+[Service]
+Type=simple
+ExecStart=python3 -m uvicorn inferno_node_agent.main:app --host 0.0.0.0 --port 8089
+WorkingDirectory=/var/lib/inferno-node-agent
+Restart=on-failure
+RestartSec=5
+User=root
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=inferno-node-agent
+Environment="PYTHONUNBUFFERED=1"
+
+[Install]
+WantedBy=multi-user.target
