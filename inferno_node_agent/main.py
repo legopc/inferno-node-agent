@@ -7,6 +7,7 @@ from inferno_node_agent import auth
 from inferno_node_agent.config import BIND_HOST, BIND_PORT
 from inferno_node_agent.routes import (
     bootc,
+    bootstrap,
     config,
     hardware,
     health,
@@ -27,6 +28,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="inferno-node-agent", version="0.1.0", lifespan=lifespan)
 
 app.include_router(info.router)
+app.include_router(bootstrap.router)
 app.include_router(health.router)
 app.include_router(config.router)
 app.include_router(services.router)
